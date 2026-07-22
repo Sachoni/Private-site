@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ChatGPT Style Code Cards</title>
+
+<!-- Prism Theme -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet"/>
+
+<style>
+
+body{
+    background:#0d1117;
+    font-family:Arial,sans-serif;
+    padding:40px;
+    color:white;
+}
+
+.code-card{
+    margin-bottom:30px;
+    border-radius:12px;
+    overflow:hidden;
+    background:#161b22;
+    border:1px solid #30363d;
+}
+
+.header{
+    background:#21262d;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:12px 18px;
+    font-size:15px;
+}
+
+.language{
+    font-weight:bold;
+}
+
+.copy-btn{
+    background:none;
+    border:none;
+    color:white;
+    cursor:pointer;
+    font-size:15px;
+}
+
+.copy-btn:hover{
+    color:#58a6ff;
+}
+
+pre{
+    margin:0 !important;
+    font-size:15px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Programming Languages</h1>
+
+<!-- Python -->
+<div class="code-card">
+
+<div class="header">
+<span class="language">🐍 Python</span>
+<button class="copy-btn" onclick="copy(this)">📋 Copy</button>
+</div>
+
+<pre><code class="language-python">
+def greet(name):
+    print(f"Hello {name}")
+
+greet("John")
+</code></pre>
+
+</div>
+
+<!-- Java -->
+<div class="code-card">
+
+<div class="header">
+<span class="language">☕ Java</span>
+<button class="copy-btn" onclick="copy(this)">📋 Copy</button>
+</div>
+
+<pre><code class="language-java">
+public class Main{
+    public static void main(String[] args){
+        System.out.println("Hello World");
+    }
+}
+</code></pre>
+
+</div>
+
+<!-- Rust -->
+<div class="code-card">
+
+<div class="header">
+<span class="language">🦀 Rust</span>
+<button class="copy-btn" onclick="copy(this)">📋 Copy</button>
+</div>
+
+<pre><code class="language-rust">
+fn main() {
+    println!("Hello, Rust!");
+}
+</code></pre>
+
+</div>
+
+<!-- C -->
+<div class="code-card">
+
+<div class="header">
+<span class="language">💻 C</span>
+<button class="copy-btn" onclick="copy(this)">📋 Copy</button>
+</div>
+
+<pre><code class="language-c">
+#include <stdio.h>
+
+int main() {
+    printf("Hello, World!");
+    return 0;
+}
+</code></pre>
+
+</div>
+
+<!-- Prism JS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-java.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-rust.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-c.min.js"></script>
+
+<script>
+
+function copy(button){
+
+const code = button.parentElement.nextElementSibling.innerText;
+
+navigator.clipboard.writeText(code);
+
+button.innerHTML="✅ Copied";
+
+setTimeout(()=>{
+button.innerHTML="📋 Copy";
+},1500);
+
+}
+
+</script>
+
+</body>
+</html>
